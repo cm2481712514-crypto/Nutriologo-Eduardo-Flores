@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi Página de Nutrición</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #fafafa;
+}
+
+header {
+    background: #4CAF50;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.seccion {
+    display: none;
+    padding: 20px;
+}
+
+.activa {
+    display: block;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 300px;
+}
+
+input, button {
+    margin: 5px 0;
+    padding: 8px;
+}
+
+button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                url('https://images.unsplash.com/photo-1490645935967-10de6ba17061');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.hero h2 {
+    font-size: 2em;
+}
+
+.hero button {
+    background: #ff9800;
+    border: none;
+    padding: 12px 20px;
+    color: white;
+    font-size: 16px;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+/* CARDS */
+.titulo {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: #f4f4f4;
+    padding: 20px;
+    width: 200px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* BENEFICIOS */
+.beneficios {
+    margin-top: 30px;
+    text-align: center;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Bienvenido a mi sitio de Nutrición</h1>
+    <nav>
+        <ul>
+            <li><a href="#" onclick="mostrar('inicio')">Inicio</a></li>
+            <li><a href="#" onclick="mostrar('equivalentes')">Equivalentes</a></li>
+            <li><a href="#" onclick="mostrar('recetario')">Recetario</a></li>
+            <li><a href="#" onclick="mostrar('tips')">Tips</a></li>
+            <li><a href="#" onclick="mostrar('bebidas')">Bebidas Isotónicas</a></li>
+            <li><a href="#" onclick="mostrar('cita')">Agendar Cita</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+<!-- INICIO (SIN CAMBIOS) -->
+<section id="inicio" class="seccion activa">
+
+    <div class="hero">
+        <h2>Transforma tu alimentación</h2>
+        <p>Mejora tu salud con hábitos simples, recetas deliciosas y asesoría personalizada.</p>
+        <button onclick="mostrar('cita')">Agendar cita</button>
+    </div>
+
+    <h3 class="titulo">¿Qué encontrarás aquí?</h3>
+
+    <div class="cards">
+        <div class="card">
+            <h4>🥗 Equivalentes</h4>
+            <p>Aprende a sustituir alimentos de forma saludable.</p>
+        </div>
+
+        <div class="card">
+            <h4>🍳 Recetario</h4>
+            <p>Recetas fáciles, nutritivas y deliciosas.</p>
+        </div>
+
+        <div class="card">
+            <h4>💡 Tips</h4>
+            <p>Consejos prácticos para tu día a día.</p>
+        </div>
+
+        <div class="card">
+            <h4>🥤 Bebidas</h4>
+            <p>Opciones isotónicas naturales.</p>
+        </div>
+    </div>
+
+    <div class="beneficios">
+        <h3>¿Por qué elegirnos?</h3>
+        <ul>
+            <li>✔ Atención personalizada</li>
+            <li>✔ Planes fáciles de seguir</li>
+            <li>✔ Resultados reales</li>
+        </ul>
+    </div>
+
+</section>
+
+<section id="equivalentes" class="seccion">
+    <h2>Equivalentes</h2>
+    <p>Aquí puedes agregar tablas de equivalentes alimenticios.</p>
+</section>
+
+<section id="recetario" class="seccion">
+    <h2>Recetario</h2>
+    <p>Agrega recetas saludables aquí.</p>
+</section>
+
+<section id="tips" class="seccion">
+    <h2>Tips</h2>
+    <p>Consejos para mejorar tu alimentación.</p>
+</section>
+
+<section id="bebidas" class="seccion">
+    <h2>Bebidas Isotónicas</h2>
+    <p>Ejemplo: Agua + limón + pizca de sal + miel.</p>
+</section>
+
+<!-- CITA -->
+<section id="cita" class="seccion">
+    <h2>Agendar Cita</h2>
+
+    <form onsubmit="enviarWhatsApp(event)">
+        <label>Nombre:</label>
+        <input type="text" id="nombre" required>
+
+        <label>Email:</label>
+        <input type="email" id="email" required>
+
+        <label>Fecha:</label>
+        <input type="date" id="fecha" required>
+
+        <button type="submit">Agendar por WhatsApp</button>
+    </form>
+
+    <p id="mensaje"></p>
+</section>
+
+</main>
+
+<script>
+function mostrar(seccion) {
+    let secciones = document.querySelectorAll('.seccion');
+    secciones.forEach(sec => sec.classList.remove('activa'));
+    document.getElementById(seccion).classList.add('activa');
+}
+
+/* WHATSAPP - SOLO CAMBIO AQUÍ */
+function enviarWhatsApp(event) {
+    event.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+    let email = document.getElementById("email").value;
+    let fecha = document.getElementById("fecha").value;
+
+    let telefono = "522224644302"; // ✅ AQUÍ YA ESTÁ CORREGIDO
+
+    let mensaje = `Hola, quiero agendar una cita:%0A
+Nombre: ${nombre}%0A
+Email: ${email}%0A
+Fecha: ${fecha}`;
+
+    let url = `https://wa.me/${telefono}?text=${mensaje}`;
+
+    window.open(url, "_blank");
+
+    document.getElementById("mensaje").innerText = "Redirigiendo a WhatsApp...";
+}
+</script>
+
+</body>
+</html>
